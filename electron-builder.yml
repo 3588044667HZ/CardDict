@@ -1,0 +1,45 @@
+appId: com.carddict.app
+productName: CardDict
+copyright: "Copyright © 2026 CardDict Contributors"
+directories:
+  output: dist
+  buildResources: assets
+files:
+  - src/**/*
+  - assets/**/*
+  - package.json
+  - LICENSE
+extraResources:
+  - from: src/renderer/dist
+    to: renderer
+  - from: resources/dicts
+    to: dicts
+    filter:
+      - "collins.dat"
+      - "enzh-CN.dat"
+      - "ee.dat"
+      - "oxford_advance.dat"
+      - "newoxford.dat"
+  - from: resources/oxford
+    to: oxford
+    filter:
+      - "oxford.json"
+      - "oxford.json.gz"
+asar: true
+compression: normal
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: assets/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 卡片词典
+  artifactName: CardDict-Setup-${version}.${ext}
+  deleteAppDataOnUninstall: false
